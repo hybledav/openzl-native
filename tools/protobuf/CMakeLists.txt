@@ -34,6 +34,7 @@ if (OPENZL_BUILD_PROTOBUF_TOOLS)
         openzl_cpp
         protobuf::libprotobuf
         protobuf::libprotoc
+        PRIVATE tools_training
     )
     apply_openzl_compile_options_to_target(protobuf_serializer)
 
@@ -82,5 +83,13 @@ if (OPENZL_BUILD_PROTOBUF_TOOLS)
             protobuf_test_utils
         )
         gtest_discover_tests(test_protobuf_dynamic_messages)
+
+        add_executable(test_structured_proto
+            "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_structured_proto.cpp")
+        target_link_libraries(test_structured_proto PRIVATE
+            protobuf_serializer
+            GTest::gtest_main
+        )
+        gtest_discover_tests(test_structured_proto)
     endif()
 endif()
