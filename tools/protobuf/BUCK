@@ -57,10 +57,12 @@ zs_cxxlibrary(
     srcs = [
         "ProtoDeserializer.cpp",
         "ProtoSerializer.cpp",
+        "StructuredProto.cpp",
     ],
     headers = [
         "ProtoDeserializer.h",
         "ProtoSerializer.h",
+        "StructuredProto.h",
         "Types.h",
     ],
     compiler_flags = [
@@ -69,6 +71,7 @@ zs_cxxlibrary(
     ],
     deps = [
         "../..:zstronglib",
+        "../training:train",
     ],
     exported_deps = [
         "../../cpp:openzl_cpp",
